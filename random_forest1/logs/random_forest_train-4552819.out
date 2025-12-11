@@ -1,0 +1,54 @@
+==========================================
+SLURM_JOB_ID = 4552819
+SLURM_JOB_NODELIST = b22-21
+TMPDIR = /tmp/SLURM_4552819
+==========================================
+[kubuqi] train years=[2022, 2023]  test years=[2024]
+[kubuqi] audit train (50 shards): pos=1924036 neg=50925628 pos_rate=0.036
+[kubuqi] audit test  (50 shards): pos=2173894 neg=50675770 pos_rate=0.041
+[kubuqi] Xtr=(1500000, 58) Xte=(1000000, 58) (train pos rate=0.500 test pos rate=0.041)
+[rf] grown=150/600  acc=0.0411  bacc=0.5000
+[rf] grown=300/600  acc=0.0411  bacc=0.5000
+[rf] grown=450/600  acc=0.0411  bacc=0.5000
+[rf] grown=600/600  acc=0.0411  bacc=0.5000
+[eval] Detected inverted scoring: using (1 - p) for evaluation.
+[eval] AUROC=0.797  threshold(F1*)=0.081  flipped=True
+Confusion matrix:
+ [[764819 194048]
+ [ 18010  23123]]
+ACC: 0.787942
+BACC: 0.6798899343556
+Classification report:
+               precision    recall  f1-score   support
+
+           0      0.977     0.798     0.878    958867
+           1      0.106     0.562     0.179     41133
+
+    accuracy                          0.788   1000000
+   macro avg      0.542     0.680     0.529   1000000
+weighted avg      0.941     0.788     0.849   1000000
+
+[gobi] train years=[2022, 2023]  test years=[2024]
+[gobi] audit train (50 shards): pos=11340584 neg=40916184 pos_rate=0.217
+[gobi] audit test  (50 shards): pos=8661268 neg=43595500 pos_rate=0.166
+[gobi] Xtr=(1500000, 58) Xte=(1000000, 58) (train pos rate=0.500 test pos rate=0.166)
+[rf] grown=150/600  acc=0.2363  bacc=0.5382
+[rf] grown=300/600  acc=0.3050  bacc=0.5795
+[rf] grown=450/600  acc=0.2357  bacc=0.5388
+[rf] grown=600/600  acc=0.1917  bacc=0.5137
+[eval] AUROC=0.938  threshold(F1*)=0.670  flipped=False
+Confusion matrix:
+ [[789835  44421]
+ [ 42739 123005]]
+ACC: 0.91284
+BACC: 0.8444461164304644
+Classification report:
+               precision    recall  f1-score   support
+
+           0      0.949     0.947     0.948    834256
+           1      0.735     0.742     0.738    165744
+
+    accuracy                          0.913   1000000
+   macro avg      0.842     0.844     0.843   1000000
+weighted avg      0.913     0.913     0.913   1000000
+

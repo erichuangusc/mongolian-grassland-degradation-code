@@ -1,0 +1,82 @@
+/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py:627: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+wandb: Currently logged in as: xiaoyazhou to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run u9scjbo1
+wandb: Tracking run with wandb version 0.23.0
+wandb: Run data is saved locally in /project2/dilkina_1761/landcover/satmae/SatMAE/wandb/run-20251204_214402-u9scjbo1
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run deep-terrain-15
+wandb: ⭐️ View project at https://wandb.ai/xiaoyazhou/satmae_kubuqi
+wandb: 🚀 View run at https://wandb.ai/xiaoyazhou/satmae_kubuqi/runs/u9scjbo1
+/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py:627: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+/project2/dilkina_1761/landcover/satmae/SatMAE/engine_finetune.py:284: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+Traceback (most recent call last):
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/main_finetune.py", line 460, in <module>
+    main(args)
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/main_finetune.py", line 420, in main
+    test_stats = evaluate_temporal(data_loader_val, model, device)
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/engine_finetune.py", line 265, in evaluate_temporal
+    for batch in metric_logger.log_every(data_loader, 10, header):
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/util/misc.py", line 140, in log_every
+    for obj in iterable:
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 734, in __next__
+    data = self._next_data()
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1489, in _next_data
+    return self._process_data(data, worker_id)
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1551, in _process_data
+    data.reraise()
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/_utils.py", line 769, in reraise
+    raise exception
+PIL.UnidentifiedImageError: Caught UnidentifiedImageError in DataLoader worker process 6.
+Original Traceback (most recent call last):
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/_utils/worker.py", line 349, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/_utils/fetch.py", line 52, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/util/datasets.py", line 276, in __getitem__
+    img = Image.open(fp).convert("RGB")
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/PIL/Image.py", line 3283, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file 'data/kubuqi_temporal_tc_hc/fmow/val/bare/kubuqi_Y2024_R6048_C2240/t2.png'
+
+Traceback (most recent call last):
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/main_finetune.py", line 460, in <module>
+    main(args)
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/main_finetune.py", line 420, in main
+    test_stats = evaluate_temporal(data_loader_val, model, device)
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/engine_finetune.py", line 265, in evaluate_temporal
+    for batch in metric_logger.log_every(data_loader, 10, header):
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/util/misc.py", line 140, in log_every
+    for obj in iterable:
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 734, in __next__
+    data = self._next_data()
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1489, in _next_data
+    return self._process_data(data, worker_id)
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1551, in _process_data
+    data.reraise()
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/_utils.py", line 769, in reraise
+    raise exception
+PIL.UnidentifiedImageError: Caught UnidentifiedImageError in DataLoader worker process 6.
+Original Traceback (most recent call last):
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/_utils/worker.py", line 349, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/_utils/fetch.py", line 52, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/util/datasets.py", line 276, in __getitem__
+    img = Image.open(fp).convert("RGB")
+  File "/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/PIL/Image.py", line 3283, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file 'data/kubuqi_temporal_tc_hc/fmow/val/bare/kubuqi_Y2024_R6048_C2240/t2.png'
+

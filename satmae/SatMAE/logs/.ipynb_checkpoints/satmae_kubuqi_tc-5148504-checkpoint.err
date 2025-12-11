@@ -1,0 +1,27 @@
+/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+usage: MAE fine-tuning for image classification [--batch_size BATCH_SIZE] [--epochs EPOCHS] [--accum_iter ACCUM_ITER]
+                                                [--model_type {group_c,resnet,resnet_pre,temporal,vanilla}]
+                                                [--model MODEL] [--input_size INPUT_SIZE] [--patch_size PATCH_SIZE]
+                                                [--drop_path PCT] [--clip_grad NORM] [--weight_decay WEIGHT_DECAY]
+                                                [--lr LR] [--blr LR] [--layer_decay LAYER_DECAY] [--min_lr LR]
+                                                [--warmup_epochs N] [--color_jitter PCT] [--aa NAME]
+                                                [--smoothing SMOOTHING] [--reprob PCT] [--remode REMODE]
+                                                [--recount RECOUNT] [--resplit] [--mixup MIXUP] [--cutmix CUTMIX]
+                                                [--cutmix_minmax CUTMIX_MINMAX [CUTMIX_MINMAX ...]]
+                                                [--mixup_prob MIXUP_PROB] [--mixup_switch_prob MIXUP_SWITCH_PROB]
+                                                [--mixup_mode MIXUP_MODE] [--finetune FINETUNE] [--global_pool]
+                                                [--cls_token] [--train_path TRAIN_PATH] [--test_path TEST_PATH]
+                                                [--dataset_type {rgb,temporal,sentinel,euro_sat,naip}]
+                                                [--masked_bands MASKED_BANDS [MASKED_BANDS ...]]
+                                                [--dropped_bands DROPPED_BANDS [DROPPED_BANDS ...]]
+                                                [--grouped_bands GROUPED_BANDS [GROUPED_BANDS ...]]
+                                                [--nb_classes NB_CLASSES] [--output_dir OUTPUT_DIR] [--log_dir LOG_DIR]
+                                                [--device DEVICE] [--seed SEED] [--resume RESUME]
+                                                [--save_every SAVE_EVERY] [--wandb WANDB] [--start_epoch N] [--eval]
+                                                [--dist_eval] [--num_workers NUM_WORKERS] [--pin_mem] [--no_pin_mem]
+                                                [--world_size WORLD_SIZE] [--local_rank LOCAL_RANK] [--dist_on_itp]
+                                                [--dist_url DIST_URL]
+MAE fine-tuning for image classification: error: unrecognized arguments:  
+/var/spool/slurm/d/job5148504/slurm_script: line 62: --finetune: command not found
+/var/spool/slurm/d/job5148504/slurm_script: line 64: --test_path: command not found

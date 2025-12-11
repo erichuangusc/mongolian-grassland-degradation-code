@@ -1,0 +1,98 @@
+==========================================
+SLURM_JOB_ID = 5148921
+SLURM_JOB_NODELIST = a03-11
+TMPDIR = /tmp/SLURM_5148921
+==========================================
+[east_mn] train years=[2022, 2023]  test years=[2024]
+[east_mn] audit train (50 shards): pos=36268735 neg=1802842 pos_rate=0.953
+[east_mn] audit test  (50 shards): pos=789334 neg=49441433 pos_rate=0.016
+[east_mn] Xtr=(300000, 58) Xte=(1000000, 58) (train pos rate=0.333 test pos rate=0.016)
+
+===== RF Experiment 1 (east_mn): S2-only (no climate) =====
+[subset] S2 only: Xtr_sub=(300000, 54), Xte_sub=(1000000, 54)
+[rf] grown=100/400  acc=0.0157  bacc=0.5000
+[rf] grown=200/400  acc=0.0157  bacc=0.5000
+[rf] grown=300/400  acc=0.0157  bacc=0.5000
+[rf] grown=400/400  acc=0.0157  bacc=0.5000
+[subset] Evaluation for 'S2 only' (0=veg, 1=bare):
+[eval] Detected inverted scoring: using (1 - p) for evaluation.
+[eval] AUROC=0.618  threshold(F1*)=0.048  flipped=True
+[eval] Confusion matrix (0=veg, 1=bare):
+ [[874526 109760]
+ [ 10814   4900]]
+[eval] ACC: 0.879426
+[eval] BACC: 0.600156
+[eval] Classification report [0=veg, 1=bare]:
+              precision    recall  f1-score   support
+
+           0      0.988     0.888     0.936    984286
+           1      0.043     0.312     0.075     15714
+
+    accuracy                          0.879   1000000
+   macro avg      0.515     0.600     0.505   1000000
+weighted avg      0.973     0.879     0.922   1000000
+
+
+===== RF Experiment 2 (east_mn): S2 + previous-year precip (pr_t1) =====
+[subset] S2 + pr_t1 (previous-year precip): Xtr_sub=(300000, 55), Xte_sub=(1000000, 55)
+[rf] grown=100/400  acc=0.0157  bacc=0.5000
+[rf] grown=200/400  acc=0.0157  bacc=0.5000
+[rf] grown=300/400  acc=0.0157  bacc=0.5000
+[rf] grown=400/400  acc=0.0157  bacc=0.5000
+[subset] Evaluation for 'S2 + pr_t1 (previous-year precip)' (0=veg, 1=bare):
+[eval] Detected inverted scoring: using (1 - p) for evaluation.
+[eval] AUROC=0.614  threshold(F1*)=0.077  flipped=True
+[eval] Confusion matrix (0=veg, 1=bare):
+ [[876626 107660]
+ [ 10884   4830]]
+[eval] ACC: 0.881456
+[eval] BACC: 0.598995
+[eval] Classification report [0=veg, 1=bare]:
+              precision    recall  f1-score   support
+
+           0      0.988     0.891     0.937    984286
+           1      0.043     0.307     0.075     15714
+
+    accuracy                          0.881   1000000
+   macro avg      0.515     0.599     0.506   1000000
+weighted avg      0.973     0.881     0.923   1000000
+
+
+===== RF Experiment 3 (east_mn): Forward selection over TC features (on top of S2) =====
+[fs-tc] Using subsample for FS: 250000/300000 train rows
+[fs-tc] Baseline: S2-only (54 features)
+[fs-tc] Baseline AUROC (S2 only) = 0.3869
+[fs-tc]   try add feat=54: AUROC=0.3867
+[fs-tc]   try add feat=55: AUROC=0.3861
+[fs-tc]   try add feat=56: AUROC=0.3881
+[fs-tc]   try add feat=57: AUROC=0.3859
+[fs-tc] Step 1: add 56, AUROC=0.3881, Δ=0.0013
+[fs-tc]   try add feat=54: AUROC=0.3870
+[fs-tc]   try add feat=55: AUROC=0.3859
+[fs-tc]   try add feat=57: AUROC=0.3871
+[fs-tc] Stop: no TC feature improves AUROC by ≥ 0.001.
+[fs-tc] Selected TC features (indices): [np.int64(56)]
+[fs-tc] Training final RF with S2 + selected TC [np.int64(56)]
+[subset] S2 + selected TC [np.int64(56)]: Xtr_sub=(300000, 55), Xte_sub=(1000000, 55)
+[rf] grown=100/400  acc=0.0157  bacc=0.5000
+[rf] grown=200/400  acc=0.0157  bacc=0.5000
+[rf] grown=300/400  acc=0.0157  bacc=0.5000
+[rf] grown=400/400  acc=0.0157  bacc=0.5000
+[subset] Evaluation for 'S2 + selected TC [np.int64(56)]' (0=veg, 1=bare):
+[eval] Detected inverted scoring: using (1 - p) for evaluation.
+[eval] AUROC=0.616  threshold(F1*)=0.065  flipped=True
+[eval] Confusion matrix (0=veg, 1=bare):
+ [[876840 107446]
+ [ 10887   4827]]
+[eval] ACC: 0.881667
+[eval] BACC: 0.599008
+[eval] Classification report [0=veg, 1=bare]:
+              precision    recall  f1-score   support
+
+           0      0.988     0.891     0.937    984286
+           1      0.043     0.307     0.075     15714
+
+    accuracy                          0.882   1000000
+   macro avg      0.515     0.599     0.506   1000000
+weighted avg      0.973     0.882     0.923   1000000
+

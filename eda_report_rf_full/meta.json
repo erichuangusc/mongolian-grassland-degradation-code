@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "area": "kubuqi",
+    "seasons": [
+      "01-02",
+      "03-04",
+      "05-06",
+      "07-08",
+      "09-10",
+      "11-12"
+    ],
+    "channels_request": "ALL",
+    "add_tc": true,
+    "reservoir": {
+      "pos": 20000,
+      "neg": 20000
+    },
+    "sample_cap_year": null,
+    "force_rebuild": false,
+    "seed": 461
+  },
+  "source_stats": {
+    "years": [
+      2022,
+      2023,
+      2024
+    ],
+    "shards_seen": 50,
+    "pos_raw": 1924036,
+    "neg_raw": 50925628,
+    "pos_rate_raw": 0.036405832211156536
+  }
+}

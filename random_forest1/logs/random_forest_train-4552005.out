@@ -1,0 +1,19 @@
+==========================================
+SLURM_JOB_ID = 4552005
+SLURM_JOB_NODELIST = a02-19
+TMPDIR = /tmp/SLURM_4552005
+==========================================
+[cache] clearing: cache_rf/gobi
+[cache] cleared: cache_rf/gobi
+[loader] gobi: years=[2022, 2023, 2024]
+[cache] Rebuilding shards...
+[DW] gobi 2022: mode=prob1 count=1 dtype=float32 nodata=None
+[DW] gobi 2022: prob1 semantics OVERRIDDEN → bare_prob
+[cache] gobi 2022: wrote 120 shard(s).
+[DW] gobi 2023: mode=prob1 count=1 dtype=float32 nodata=None
+[DW] gobi 2023: prob1 semantics OVERRIDDEN → bare_prob
+[cache] gobi 2023: wrote 120 shard(s).
+[DW] gobi 2024: mode=prob1 count=1 dtype=float32 nodata=None
+[DW] gobi 2024: prob1 semantics OVERRIDDEN → bare_prob
+[cache] gobi 2024: wrote 120 shard(s).
+[cache] build_only/ENV set → skipping finalize/concat.

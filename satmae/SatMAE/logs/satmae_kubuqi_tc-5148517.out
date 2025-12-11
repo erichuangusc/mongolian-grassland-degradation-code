@@ -1,0 +1,36 @@
+==========================================
+SLURM_JOB_ID = 5148517
+SLURM_JOB_NODELIST = d14-09
+TMPDIR = /tmp/SLURM_5148517
+==========================================
+=== job start Thu Dec  4 21:38:54 PST 2025 on d14-09.hpc.usc.edu ===
+SLURM_JOB_ID=5148517
+CUDA devices visible:
+Thu Dec  4 21:38:54 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-PCIE-32GB           On  |   00000000:D8:00.0 Off |                    0 |
+| N/A   23C    P0             25W /  250W |       0MiB /  32768MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== activating conda env 'satmae' ===
+=== Python info ===
+/home1/xiaoya/.conda/envs/satmae/bin/python3
+Python 3.9.23
+torch 2.8.0+cu128 cuda? True
+=== running main_finetune.py ===
+OUTDIR=/project2/dilkina_1761/landcover/experiment/satmae_kubuqi_temporal_tc_hc
+=== job end Thu Dec  4 21:39:03 PST 2025 ===

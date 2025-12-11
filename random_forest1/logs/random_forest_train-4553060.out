@@ -1,0 +1,29 @@
+==========================================
+SLURM_JOB_ID = 4553060
+SLURM_JOB_NODELIST = a04-05
+TMPDIR = /tmp/SLURM_4553060
+==========================================
+[kubuqi] train years=[2022, 2023]  test years=[2024]
+[kubuqi] audit train: pos_rate=0.036  test: 0.041
+[kubuqi] Xtr=(1500000, 58) Xte=(1000000, 58)  (train pos=0.500  test pos=0.041)
+[rf] grown=150/600 acc=0.0411 bacc=0.5000
+[rf] grown=300/600 acc=0.0411 bacc=0.5000
+[rf] grown=450/600 acc=0.0411 bacc=0.5000
+[rf] grown=600/600 acc=0.0411 bacc=0.5000
+[orient] AUROC(p)=0.203 AUROC(1-p)=0.797 → using 1-p
+[eval] AUROC=0.797  AP(PR-AUC)=0.104  threshold(F1*)=0.081  flipped=True
+Confusion matrix:
+ [[764819 194048]
+ [ 18010  23123]]
+ACC: 0.787942
+BACC: 0.6798899343556
+Classification report:
+               precision    recall  f1-score   support
+
+           0      0.977     0.798     0.878    958867
+           1      0.106     0.562     0.179     41133
+
+    accuracy                          0.788   1000000
+   macro avg      0.542     0.680     0.529   1000000
+weighted avg      0.941     0.788     0.849   1000000
+

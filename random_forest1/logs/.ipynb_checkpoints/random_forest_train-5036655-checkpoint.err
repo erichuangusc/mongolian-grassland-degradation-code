@@ -1,0 +1,42 @@
+#!/bin/bash
+#SBATCH --job-name=dl_east_mn
+#SBATCH --partition=compute           # <-- change if you use a different partition
+#SBATCH --time=00:20:00
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=2G
+#SBATCH --output=logs/dl_east_mn.%j.out
+#SBATCH --error=logs/dl_east_mn.%j.err
+
+# Optional: activate your conda env if gsutil is in there
+source ~/.bashrc
+conda activate landcover
+
+# Optional: or load gcloud module if your cluster uses modules
+# module load google-cloud-sdk
+
+# ---- config ----
+BUCKET="csci_461"
+PREFIX="export3"
+
+# Assume you submit this job from the landcover repo root
+LANDCOVER_DIR="$SLURM_SUBMIT_DIR"
+
+cd "$LANDCOVER_DIR"
+
+# Make sure logs/ exists for Slurm output
+mkdir -p logs
+
+# Create exports folders if they don't exist
+mkdir -p exports/east_mn/S2 exports/east_mn/dw exports/east_mn/TC exports/east_mn/dw_ground_truth
+
+echo "Starting download of east_mn from gs://$BUCKET/$PREFIX ..."
+
+# Copy S2, DW, TC for east_mn
+gsutil -m cp "gs://$BUCKET/$PREFIX/east_mn/S2/*.tif" exports/east_mn/S2/
+gsutil -m cp "gs://$BUCKET/$PREFIX/east_mn/DW/*.tif" exports/east_mn/dw/
+gsutil -m cp "gs://$BUCKET/$PREFIX/east_mn/TC/*.tif" exports/east_mn/TC/
+gsutil -m cp "gs://$BUCKET/$PREFIX/east_mn/DW/*.tif" exports/east_mn/dw_ground_truth/
+
+echo "Download finished."
+ls -R exports/east_mn
+

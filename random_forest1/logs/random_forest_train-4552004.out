@@ -1,0 +1,19 @@
+==========================================
+SLURM_JOB_ID = 4552004
+SLURM_JOB_NODELIST = a01-08
+TMPDIR = /tmp/SLURM_4552004
+==========================================
+[cache] clearing: cache_rf/kubuqi
+[cache] cleared: cache_rf/kubuqi
+[loader] kubuqi: years=[2022, 2023, 2024]
+[cache] Rebuilding shards...
+[DW] kubuqi 2022: mode=prob1 count=1 dtype=float32 nodata=None
+[DW] kubuqi 2022: prob1 semantics OVERRIDDEN → bare_prob
+[cache] kubuqi 2022: wrote 169 shard(s).
+[DW] kubuqi 2023: mode=prob1 count=1 dtype=float32 nodata=None
+[DW] kubuqi 2023: prob1 semantics OVERRIDDEN → bare_prob
+[cache] kubuqi 2023: wrote 169 shard(s).
+[DW] kubuqi 2024: mode=prob1 count=1 dtype=float32 nodata=None
+[DW] kubuqi 2024: prob1 semantics OVERRIDDEN → bare_prob
+[cache] kubuqi 2024: wrote 169 shard(s).
+[cache] build_only/ENV set → skipping finalize/concat.

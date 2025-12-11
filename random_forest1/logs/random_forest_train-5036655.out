@@ -1,0 +1,53 @@
+==========================================
+SLURM_JOB_ID = 5036655
+SLURM_JOB_NODELIST = a03-17
+TMPDIR = /tmp/SLURM_5036655
+==========================================
+[kubuqi] train years=[2022, 2023]  test years=[2024]
+[kubuqi] audit train (50 shards): pos=4273250 neg=12389690 pos_rate=0.256
+[kubuqi] audit test  (50 shards): pos=3983185 neg=14036171 pos_rate=0.221
+[kubuqi] Xtr=(1500000, 58) Xte=(1000000, 58) (train pos rate=0.500 test pos rate=0.221)
+[rf] grown=150/600  acc=0.9741  bacc=0.9750
+[rf] grown=300/600  acc=0.9712  bacc=0.9737
+[rf] grown=450/600  acc=0.9745  bacc=0.9760
+[rf] grown=600/600  acc=0.9758  bacc=0.9767
+[eval] AUROC=0.990  threshold(F1*)=0.493  flipped=False
+Confusion matrix:
+ [[759008  19942]
+ [  4306 216744]]
+ACC: 0.975752
+BACC: 0.9774595572813547
+Classification report:
+               precision    recall  f1-score   support
+
+           0      0.994     0.974     0.984    778950
+           1      0.916     0.981     0.947    221050
+
+    accuracy                          0.976   1000000
+   macro avg      0.955     0.977     0.966   1000000
+weighted avg      0.977     0.976     0.976   1000000
+
+[gobi] train years=[2022, 2023]  test years=[2024]
+[gobi] audit train (50 shards): pos=25593406 neg=3015 pos_rate=1.000
+[gobi] audit test  (50 shards): pos=20430488 neg=11835 pos_rate=0.999
+[gobi] Xtr=(762158, 58) Xte=(1000000, 58) (train pos rate=0.984 test pos rate=0.999)
+[rf] grown=150/600  acc=0.3665  bacc=0.6831
+[rf] grown=300/600  acc=0.2727  bacc=0.6361
+[rf] grown=450/600  acc=0.1561  bacc=0.5778
+[rf] grown=600/600  acc=0.1227  bacc=0.5611
+[eval] AUROC=1.000  threshold(F1*)=0.094  flipped=False
+Confusion matrix:
+ [[   538     41]
+ [    57 999364]]
+ACC: 0.999902
+BACC: 0.9645656112955032
+Classification report:
+               precision    recall  f1-score   support
+
+           0      0.904     0.929     0.917       579
+           1      1.000     1.000     1.000    999421
+
+    accuracy                          1.000   1000000
+   macro avg      0.952     0.965     0.958   1000000
+weighted avg      1.000     1.000     1.000   1000000
+

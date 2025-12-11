@@ -1,0 +1,69 @@
+==========================================
+SLURM_JOB_ID = 5148920
+SLURM_JOB_NODELIST = d05-38
+TMPDIR = /tmp/SLURM_5148920
+==========================================
+[kubuqi] train years=[2022, 2023]  test years=[2024]
+[kubuqi] audit train (50 shards): pos=24282076 neg=3924574 pos_rate=0.861
+[kubuqi] audit test  (50 shards): pos=23853662 neg=6391557 pos_rate=0.789
+[kubuqi] Xtr=(1500000, 58) Xte=(1000000, 58) (train pos rate=0.500 test pos rate=0.789)
+
+===== RF Experiment 1: S2-only (no climate) =====
+[subset] S2 only: Xtr_sub=(1500000, 54), Xte_sub=(1000000, 54)
+[rf] grown=100/400  acc=0.9919  bacc=0.9922
+[rf] grown=200/400  acc=0.9918  bacc=0.9918
+[rf] grown=300/400  acc=0.9914  bacc=0.9914
+[rf] grown=400/400  acc=0.9915  bacc=0.9915
+[subset] Evaluation for 'S2 only' (0=veg, 1=bare):
+[eval] AUROC=0.999  threshold(F1*)=0.440  flipped=False
+Confusion matrix (rows=true, cols=pred) [0=veg, 1=bare]:
+ [[208493   2832]
+ [  5339 783336]]
+ACC: 0.991829
+BACC: 0.989914629377304
+Classification report [0=veg, 1=bare]:
+               precision    recall  f1-score   support
+
+           0      0.975     0.987     0.981    211325
+           1      0.996     0.993     0.995    788675
+
+    accuracy                          0.992   1000000
+   macro avg      0.986     0.990     0.988   1000000
+weighted avg      0.992     0.992     0.992   1000000
+
+
+===== RF Experiment 2: S2 + previous-year precip (pr_t1) =====
+[subset] S2 + pr_t1 (previous-year precip): Xtr_sub=(1500000, 55), Xte_sub=(1000000, 55)
+[rf] grown=100/400  acc=0.9896  bacc=0.9909
+[rf] grown=200/400  acc=0.9900  bacc=0.9910
+[rf] grown=300/400  acc=0.9904  bacc=0.9909
+[rf] grown=400/400  acc=0.9906  bacc=0.9911
+[subset] Evaluation for 'S2 + pr_t1 (previous-year precip)' (0=veg, 1=bare):
+[eval] AUROC=0.999  threshold(F1*)=0.428  flipped=False
+Confusion matrix (rows=true, cols=pred) [0=veg, 1=bare]:
+ [[208303   3022]
+ [  5199 783476]]
+ACC: 0.991779
+BACC: 0.9895538412955215
+Classification report [0=veg, 1=bare]:
+               precision    recall  f1-score   support
+
+           0      0.976     0.986     0.981    211325
+           1      0.996     0.993     0.995    788675
+
+    accuracy                          0.992   1000000
+   macro avg      0.986     0.990     0.988   1000000
+weighted avg      0.992     0.992     0.992   1000000
+
+
+===== RF Experiment 3: Forward selection over TC features (on top of S2) =====
+[fs-tc] Using subsample for FS: 250000/1500000 train rows
+[fs-tc] Baseline: S2-only (54 features)
+[fs-tc] Baseline AUROC (S2 only) = 0.9994
+[fs-tc]   try add feat=54: AUROC=0.9780
+[fs-tc]   try add feat=55: AUROC=0.9992
+[fs-tc]   try add feat=56: AUROC=0.9993
+[fs-tc]   try add feat=57: AUROC=0.9873
+[fs-tc] Stop: no TC feature improves AUROC by ≥ 0.001.
+[fs-tc] Selected TC features (indices): []
+[fs-tc] No TC features selected; skip final FS model.

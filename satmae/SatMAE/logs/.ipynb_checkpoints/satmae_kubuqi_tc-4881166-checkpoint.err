@@ -1,0 +1,30 @@
+/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py:627: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+wandb: Currently logged in as: xiaoyazhou to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run 348sd5oe
+wandb: Tracking run with wandb version 0.23.0
+wandb: Run data is saved locally in /project2/dilkina_1761/landcover/satmae/SatMAE/wandb/run-20251118_110923-348sd5oe
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run winter-star-13
+wandb: ⭐️ View project at https://wandb.ai/xiaoyazhou/satmae_kubuqi
+wandb: 🚀 View run at https://wandb.ai/xiaoyazhou/satmae_kubuqi/runs/348sd5oe
+/home1/xiaoya/.conda/envs/satmae/lib/python3.9/site-packages/torch/utils/data/dataloader.py:627: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/main_finetune.py", line 460, in <module>
+    main(args)
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/main_finetune.py", line 398, in main
+    train_stats = train_one_epoch_temporal(
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/engine_finetune.py", line 164, in train_one_epoch_temporal
+    clip_grad=max_norm if max_norm > 0 else None,
+TypeError: '>' not supported between instances of 'NoneType' and 'int'
+Traceback (most recent call last):
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/main_finetune.py", line 460, in <module>
+    main(args)
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/main_finetune.py", line 398, in main
+    train_stats = train_one_epoch_temporal(
+  File "/project2/dilkina_1761/landcover/satmae/SatMAE/engine_finetune.py", line 164, in train_one_epoch_temporal
+    clip_grad=max_norm if max_norm > 0 else None,
+TypeError: '>' not supported between instances of 'NoneType' and 'int'

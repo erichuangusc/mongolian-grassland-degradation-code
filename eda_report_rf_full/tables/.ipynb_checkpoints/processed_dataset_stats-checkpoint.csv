@@ -1,0 +1,2 @@
+n_samples,n_features_total,n_features_selected,seasons,has_tc,pos,neg,pos_rate
+40000,54,54,6,False,20000,20000,0.5

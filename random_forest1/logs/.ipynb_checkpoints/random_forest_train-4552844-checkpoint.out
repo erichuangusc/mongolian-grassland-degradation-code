@@ -1,0 +1,53 @@
+==========================================
+SLURM_JOB_ID = 4552844
+SLURM_JOB_NODELIST = a02-16
+TMPDIR = /tmp/SLURM_4552844
+==========================================
+[kubuqi] train years=[2022, 2023]  test years=[2024]
+[kubuqi] audit train (50 shards): pos=1924036 neg=50925628 pos_rate=0.036
+[kubuqi] audit test  (50 shards): pos=2173894 neg=50675770 pos_rate=0.041
+[kubuqi] Xtr=(1500000, 58) Xte=(1000000, 58) (train pos rate=0.500 test pos rate=0.041)
+[rf] grown=150/600  acc=0.5404  bacc=0.4991
+[rf] grown=300/600  acc=0.5514  bacc=0.5008
+[rf] grown=450/600  acc=0.5522  bacc=0.4992
+[rf] grown=600/600  acc=0.5444  bacc=0.5008
+[eval:kubuqi] AUROC=0.501  threshold(F1*)=0.430  flipped=True
+Confusion matrix:
+ [[    35 958832]
+ [     1  41132]]
+ACC: 0.041167
+BACC: 0.5000060950162238
+Classification report:
+               precision    recall  f1-score   support
+
+           0      0.972     0.000     0.000    958867
+           1      0.041     1.000     0.079     41133
+
+    accuracy                          0.041   1000000
+   macro avg      0.507     0.500     0.040   1000000
+weighted avg      0.934     0.041     0.003   1000000
+
+[gobi] train years=[2022, 2023]  test years=[2024]
+[gobi] audit train (50 shards): pos=11340584 neg=40916184 pos_rate=0.217
+[gobi] audit test  (50 shards): pos=8661268 neg=43595500 pos_rate=0.166
+[gobi] Xtr=(1500000, 58) Xte=(1000000, 58) (train pos rate=0.500 test pos rate=0.166)
+[rf] grown=150/600  acc=0.4332  bacc=0.5005
+[rf] grown=300/600  acc=0.4656  bacc=0.5002
+[rf] grown=450/600  acc=0.4225  bacc=0.4999
+[rf] grown=600/600  acc=0.3806  bacc=0.4999
+[eval:gobi] AUROC=0.500  threshold(F1*)=0.455  flipped=False
+Confusion matrix:
+ [[   638 833618]
+ [    85 165659]]
+ACC: 0.166297
+BACC: 0.500125957094027
+Classification report:
+               precision    recall  f1-score   support
+
+           0      0.882     0.001     0.002    834256
+           1      0.166     0.999     0.284    165744
+
+    accuracy                          0.166   1000000
+   macro avg      0.524     0.500     0.143   1000000
+weighted avg      0.764     0.166     0.048   1000000
+

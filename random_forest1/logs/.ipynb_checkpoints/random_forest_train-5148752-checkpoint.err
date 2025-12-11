@@ -1,0 +1,1 @@
+/home1/xiaoya/.conda/envs/landcover/bin/python3: Error while finding module specification for 'trainer_fs.py' (ModuleNotFoundError: __path__ attribute not found on 'trainer_fs' while trying to find 'trainer_fs.py'). Try using 'trainer_fs' instead of 'trainer_fs.py' as the module name.
